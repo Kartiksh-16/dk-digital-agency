@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import Lenis from 'lenis';
 import { createCorolla } from './corolla.js';
+import { createClayRobot } from './clay-robot.js';
 
 const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
 gsap.registerPlugin(ScrollTrigger);
@@ -408,3 +409,47 @@ if (gleamEl) {
   const gleam = createCorolla(gleamEl, gleamProps());
   new MutationObserver(() => gleam.set(gleamProps())).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 }
+
+
+/* ---------- Clay robot: scroll section + mini robot in the chat button ---------- */
+const clayTheme = () => root.dataset.theme === 'light'
+  ? { top: '#B7AEEA', bottom: '#EEECF8', shadow: '#4B3FA0', shadowDepth: 32 }
+  : { top: '#151728', bottom: '#2C2F48', shadow: '#05060D', shadowDepth: 55 };
+const clayStage = document.getElementById('clayStage');
+if (clayStage) {
+  let bot = null;
+  const mount = () => {
+    if (bot) return;
+    bot = createClayRobot(clayStage, { background: clayTheme(), animate: true, delay: 0.15, walk: !isMobile() });
+    if (!bot.ok) clayStage.style.background = 'linear-gradient(180deg,#151728,#2C2F48)';
+    new MutationObserver(() => bot.set({ background: clayTheme() })).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  };
+  // Mount (and drop Clay in) the first time the section scrolls into view.
+  ScrollTrigger.create({ trigger: clayStage, start: 'top 85%', once: true, onEnter: mount });
+  clayStage.addEventListener('pointerdown', () => clayStage.classList.add('touched'), { once: true });
+  if (!reduced) {
+    gsap.fromTo(clayStage, { scale: 0.82, rotate: -4, clipPath: 'inset(10% 10% 10% 10% round 120px)' },
+      { scale: 1, rotate: 0, clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none',
+        scrollTrigger: { trigger: '#clay', start: 'top 90%', end: 'top 25%', scrub: 0.6 } });
+    gsap.to(clayStage, { yPercent: -6, ease: 'none',
+      scrollTrigger: { trigger: '#clay', start: 'top 25%', end: 'bottom top', scrub: 0.6 } });
+  }
+  const ask = document.getElementById('clayAsk');
+  if (ask) ask.addEventListener('click', () => { const f = document.querySelector('.cw-fab'); if (f) f.click(); if (bot) bot.hop(); });
+}
+const mountMiniClay = () => {
+  const fab = document.querySelector('.cw-fab');
+  if (!fab || fab.classList.contains('has-bot')) return;
+  fab.classList.add('has-bot');
+  fab.textContent = '';
+  const host = document.createElement('span'); host.className = 'cw-bot';
+  const badge = document.createElement('span'); badge.className = 'cw-badge'; badge.textContent = 'AI';
+  fab.append(host, badge);
+  const mini = createClayRobot(host, {
+    scale: 140, placement: { y: 20 }, walk: false, wave: false, glance: 6,
+    background: { top: '#3A2D92', bottom: '#1B1640', shadow: '#05060D', shadowDepth: 10 },
+    response: { track: 'page', headTurn: 8, eyeTravel: 8, followSpeed: 7, hop: 0 },
+  });
+  if (!mini.ok) { host.remove(); badge.remove(); fab.classList.remove('has-bot'); fab.textContent = 'AI'; return; }
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMiniClay); else mountMiniClay();
