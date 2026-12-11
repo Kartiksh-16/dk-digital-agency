@@ -1,0 +1,37 @@
+/* DK Digital Agency – design tokens. Theme via [data-theme="dark|light"] on <html> */
+:root{
+  --font-display:'Space Grotesk',system-ui,sans-serif; /* headings, wordmark */
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace; /* counters, labels */
+  /* type scale (fluid, desktop max / mobile min) */
+  --fs-hero:clamp(3rem,11vw,10rem); --fs-h1:clamp(2.5rem,7vw,6rem);
+  --fs-h2:clamp(1.75rem,4vw,3.5rem); --fs-h3:clamp(1.25rem,2vw,1.75rem);
+  --fs-body:clamp(1rem,1.1vw,1.125rem); --fs-small:.875rem; --fs-label:.75rem;
+  --lh-tight:.95; --lh-head:1.1; --lh-body:1.6; --ls-label:.12em;
+  /* spacing 4px base */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:160px;
+  --gutter:clamp(20px,4vw,64px); --maxw:1440px; --section-pad:clamp(96px,14vw,200px);
+  --radius-s:8px;--radius-m:16px;--radius-l:28px;--radius-pill:999px;
+  /* motion */
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-inout:cubic-bezier(.76,0,.24,1);
+  --dur-fast:.2s;--dur-med:.6s;--dur-slow:1.2s;--theme-switch:.5s;
+  --bp-tablet:768px;--bp-desktop:1100px;
+}
+[data-theme="dark"]{
+  --bg:#08090D;--surface:#11131A;--surface-2:#1A1D27;--border:#262A37;
+  --text:#F3F1EA;--text-muted:#9096A8;
+  --accent:#7C5CFF;--accent-2:#38E8C6;--accent-ink:#08090D;
+  --glow:rgba(124,92,255,.35);
+  /* 3D scene */
+  --scene-bg:#08090D;--scene-fog:#08090D;--scene-obj:#7C5CFF;--scene-obj-2:#38E8C6;--scene-light:#ffffff;--scene-light-intensity:1.2;--scene-ambient:.25;
+  /* Corolla Gleam ring (brand violet + mint film) */
+  --gleam-warm:#E0607E;--gleam-cool:#7C5CFF;--gleam-pink:#B51F8A;--gleam-deep:#3300CC;--gleam-lite:#B9A8FF;--gleam-teal:#1FC9A9;--gleam-hot:#F6E6C8;--gleam-contact:45;--gleam-spec:70;
+}
+[data-theme="light"]{
+  --bg:#F5F3EE;--surface:#FFFFFF;--surface-2:#ECE9E1;--border:#D9D5CA;
+  --text:#0E1016;--text-muted:#5B6072;
+  --accent:#5B3DF5;--accent-2:#00A98A;--accent-ink:#FFFFFF;
+  --glow:rgba(91,61,245,.22);
+  --scene-bg:#F5F3EE;--scene-fog:#F5F3EE;--scene-obj:#5B3DF5;--scene-obj-2:#00A98A;--scene-light:#fff6e8;--scene-light-intensity:1.6;--scene-ambient:.7;
+  --gleam-warm:#F08A6C;--gleam-cool:#6A4DFF;--gleam-pink:#D2459A;--gleam-deep:#4B2BE0;--gleam-lite:#D4CBFF;--gleam-teal:#12B596;--gleam-hot:#FFFFFF;--gleam-contact:18;--gleam-spec:85;
+}

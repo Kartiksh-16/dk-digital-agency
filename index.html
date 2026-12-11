@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DK Digital Agency — Websites, SaaS, Chatbots & Marketing</title>
+<meta name="description" content="DK Digital Agency builds websites, SaaS products, chatbots and digital marketing. Concept portfolio.">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('dk-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="vendor/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","lenis":"./vendor/lenis.mjs"}}</script>
+</head>
+<body>
+<div id="preloader" aria-hidden="true">
+  <div class="pl-panel pl-l"></div><div class="pl-panel pl-r"></div>
+  <span class="pl-label">DK Digital Agency — Loading</span>
+  <svg class="pl-mark" viewBox="0 0 88 96"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#38E8C6"/></linearGradient></defs><rect x="4" y="8" width="80" height="80" rx="22" fill="url(#pg)"/><path d="M28 26v44h14c13 0 22-9 22-22s-9-22-22-22z M36 34h6c8 0 13 5 13 14s-5 14-13 14h-6z" fill="#08090D" fill-rule="evenodd"/></svg>
+  <span class="pl-count"><b id="plCount">0</b><i>%</i></span>
+</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div><div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#hero" class="logo" aria-label="DK Digital Agency — home">
+    <svg viewBox="0 0 520 96" role="img" aria-label="DK Digital Agency"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#38E8C6"/></linearGradient></defs><rect x="4" y="8" width="80" height="80" rx="22" fill="url(#lg)"/><path d="M28 26v44h14c13 0 22-9 22-22s-9-22-22-22z M36 34h6c8 0 13 5 13 14s-5 14-13 14h-6z" fill="#08090D" fill-rule="evenodd"/><text x="104" y="52" font-family="Space Grotesk,Arial,sans-serif" font-weight="700" font-size="44" fill="currentColor" letter-spacing="-1">DK</text><text x="104" y="82" font-family="Space Grotesk,Arial,sans-serif" font-weight="500" font-size="20" fill="currentColor" letter-spacing="6">DIGITAL AGENCY</text></svg>
+  </a>
+  <nav class="nav-links">
+    <a href="#approach" class="magnetic"><span>Approach</span></a><a href="#services" class="magnetic"><span>Services</span></a><a href="#work" class="magnetic"><span>Work</span></a><a href="#demo" class="magnetic"><span>Demo</span></a><a href="#contact" class="magnetic"><span>Contact</span></a>
+  </nav>
+  <div class="nav-right">
+    <button id="themeBtn" class="theme magnetic" aria-label="Toggle dark/light theme"><span class="t-dark">☾</span><span class="t-light">☀</span></button>
+    <button id="burger" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+<div id="menu" class="menu" aria-hidden="true">
+  <a href="#approach">Approach</a><a href="#services">Services</a><a href="#work">Work</a><a href="#demo">Demo</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+</div>
+
+<main>
+<section id="hero" class="hero">
+  <span class="hero-ghost" aria-hidden="true">DK</span>
+  <p class="eyebrow reveal">Websites · SaaS · Chatbots · Marketing</p>
+  <h1 class="split">We build<br>digital that<br>moves.</h1>
+  <div class="hero-foot reveal">
+    <p class="lead">DK Digital Agency — one small team for your site, your software and your growth.</p>
+    <div class="cta"><a href="#work" class="btn magnetic"><span>See concept work</span></a><a href="#contact" class="btn ghost magnetic"><span>Start a project</span></a></div>
+  </div>
+  <div class="scroll-hint"><i></i>Scroll</div>
+</section>
+
+<section id="approach" class="section approach">
+  <p class="eyebrow">01 — Approach</p>
+  <p class="statement-text" id="statementText">A small team that designs and builds fast websites, useful software and smart chatbots — and makes sure people can find them.</p>
+  <div class="process">
+    <div class="process-side">
+      <h2 class="split">How we work.</h2>
+      <p class="lead">Four clear steps. You always know what happens next.</p>
+      <div class="pbar" aria-hidden="true"><i id="pbarFill"></i></div>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="snum">01</span><div><h3>Discover</h3><p>A short call to understand your business, customers and goals. We suggest what will actually help.</p><span class="sdur">Day 1–2</span></div></li>
+      <li class="step"><span class="snum">02</span><div><h3>Design</h3><p>Look, feel and page layout in clickable mockups. You review and we refine until it feels right.</p><span class="sdur">Week 1</span></div></li>
+      <li class="step"><span class="snum">03</span><div><h3>Build</h3><p>We develop it fast, mobile-first and SEO-ready, with chatbots and integrations if you need them.</p><span class="sdur">Week 1–2</span></div></li>
+      <li class="step"><span class="snum">04</span><div><h3>Launch &amp; grow</h3><p>Go live, then marketing, reports and improvements so the site keeps bringing you enquiries.</p><span class="sdur">Ongoing</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="services" class="section services">
+  <p class="eyebrow reveal">02 — Services</p>
+  <h2 class="split">Four ways we help you grow.</h2>
+  <ul class="rows">
+    <li class="row" data-cursor="">
+      <button class="row-head" aria-expanded="false"><span class="num">01</span><span class="ttl">Websites</span><span class="one">Fast, responsive sites &amp; stores</span><span class="plus" aria-hidden="true"></span></button>
+      <div class="row-body"><div><p>Business sites, landing pages and online stores that load fast, look sharp on every phone and turn visitors into enquiries.</p><p class="chips"><b>Next.js</b><b>WordPress</b><b>Shopify</b><b>WooCommerce</b></p></div></div>
+    </li>
+    <li class="row">
+      <button class="row-head" aria-expanded="false"><span class="num">02</span><span class="ttl">SaaS</span><span class="one">From MVP to billing</span><span class="plus" aria-hidden="true"></span></button>
+      <div class="row-body"><div><p>Full-stack web apps: auth, databases, APIs, subscriptions and deployment — built to ship the first version quickly and grow after.</p><p class="chips"><b>FastAPI</b><b>Postgres</b><b>Stripe</b><b>React</b></p></div></div>
+    </li>
+    <li class="row">
+      <button class="row-head" aria-expanded="false"><span class="num">03</span><span class="ttl">Chatbots</span><span class="one">AI &amp; WhatsApp assistants</span><span class="plus" aria-hidden="true"></span></button>
+      <div class="row-body"><div><p>Assistants that answer questions, qualify leads and book appointments on your website or WhatsApp — around the clock.</p><p class="chips"><b>OpenAI</b><b>WhatsApp API</b><b>RAG</b><b>Python</b></p></div></div>
+    </li>
+    <li class="row">
+      <button class="row-head" aria-expanded="false"><span class="num">04</span><span class="ttl">Digital Marketing</span><span class="one">SEO, ads &amp; social</span><span class="plus" aria-hidden="true"></span></button>
+      <div class="row-body"><div><p>Search, paid and social campaigns with clear reporting, so you always know what is working and what to do next.</p><p class="chips"><b>SEO</b><b>Google Ads</b><b>Meta Ads</b><b>Email</b></p></div></div>
+    </li>
+  </ul>
+</section>
+
+<section id="work" class="work">
+  <div class="work-pin">
+    <div class="track" id="track">
+      <div class="work-intro">
+        <p class="eyebrow">03 — Selected work</p>
+        <h2 class="split">Three concept projects.</h2>
+        <p class="note">Concept / Demo — illustrative projects built to show our approach, not real client work.</p>
+        <p class="drag-hint">Keep scrolling →</p>
+      </div>
+      <a class="project" data-i="0" data-cursor="View" href="#contact"><div class="plane"><div class="mock"><i class="bar"><b></b><b></b><b></b></i><div class="mock-body"><span class="mock-t">Bloom Café</span><span class="mock-s">WEBSITE · CONCEPT</span><span class="mock-lines"><i></i><i></i><i></i></span></div></div></div><div class="meta"><span class="tag">Concept / Demo</span><h3>Bloom Café — Local business site</h3><p>Mobile-first site with menu, hours and a WhatsApp order button.</p></div></a>
+      <a class="project" data-i="1" data-cursor="View" href="#contact"><div class="plane"><div class="mock"><i class="bar"><b></b><b></b><b></b></i><div class="mock-body"><span class="mock-t">Kirana Kart</span><span class="mock-s">E-COMMERCE · CONCEPT</span><span class="mock-lines"><i></i><i></i><i></i></span></div></div></div><div class="meta"><span class="tag">Concept / Demo</span><h3>Kirana Kart — Online store</h3><p>Lightweight storefront with catalogue, cart and UPI-ready checkout flow.</p></div></a>
+      <a class="project" data-i="2" data-cursor="View" href="#contact"><div class="plane"><div class="mock"><i class="bar"><b></b><b></b><b></b></i><div class="mock-body"><span class="mock-t">FlowDesk</span><span class="mock-s">SAAS · CONCEPT</span><span class="mock-lines"><i></i><i></i><i></i></span></div></div></div><div class="meta"><span class="tag">Concept / Demo</span><h3>FlowDesk — SaaS dashboard</h3><p>Subscription analytics dashboard with auth, billing and an AI helper.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="section why">
+  <p class="eyebrow reveal">04 — Why DK</p>
+  <h2 class="split">One team for everything online.</h2>
+  <div class="stats">
+    <div class="stat"><b data-to="4">4</b><span>services under one roof: web, SaaS, chatbots, marketing</span></div>
+    <div class="stat"><b data-to="14" data-suf=" days">14 days</b><span>typical launch time for a business website (target)</span></div>
+    <div class="stat"><b data-to="90" data-suf="+">90+</b><span>Lighthouse performance score we aim for</span></div>
+    <div class="stat"><b data-to="24" data-suf="/7">24/7</b><span>your chatbot answers customers, even at night</span></div>
+  </div>
+</section>
+
+<section id="demo" class="section demo">
+  <div class="demo-grid">
+    <div>
+      <p class="eyebrow reveal">05 — Try it</p>
+      <h2 class="split">Talk to a demo chatbot.</h2>
+      <p class="lead reveal">This is the kind of assistant we build for your website or WhatsApp. Tap a question or type your own. It answers from our own info about Kartik, our services and projects.</p>
+    </div>
+    <div class="chat reveal">
+      <div class="chat-head"><span class="dot"></span>DK Assistant · AI</div>
+      <div class="chat-log" id="chatLog" data-lenis-prevent aria-live="polite"></div>
+      <div class="chips-q" id="chatChips"><button type="button">What do you build?</button><button type="button">How much does a website cost?</button><button type="button">How long does it take?</button><button type="button">Can you make WhatsApp bots?</button></div>
+      <form class="chat-in" id="chatForm"><input id="chatInput" placeholder="Type a question…" aria-label="Message" autocomplete="off"><button class="btn"><span>Send</span></button></form>
+    </div>
+  </div>
+</section>
+
+<section class="marquee" aria-label="Technologies we work with">
+  <div class="marquee-in">
+    <div class="marquee-set"><span>Next.js</span><span>FastAPI</span><span>OpenAI</span><span>Shopify</span><span>WordPress</span><span>Three.js</span><span>Postgres</span><span>WhatsApp API</span><span>Stripe</span><span>Python</span></div>
+    <div class="marquee-set" aria-hidden="true"><span>Next.js</span><span>FastAPI</span><span>OpenAI</span><span>Shopify</span><span>WordPress</span><span>Three.js</span><span>Postgres</span><span>WhatsApp API</span><span>Stripe</span><span>Python</span></div>
+  </div>
+</section>
+
+<!-- Testimonials slot: hidden until real quotes exist -->
+<section class="section testimonials" hidden data-slot="testimonials"><p class="eyebrow">Kind words</p><blockquote>Placeholder for a real client quote.</blockquote></section>
+
+<section id="faq" class="section faq">
+  <p class="eyebrow reveal">06 — FAQ</p>
+  <h2 class="split">Questions, answered.</h2>
+  <div class="faq-list">
+    <details><summary>How much does a website cost?</summary><p>It depends on pages and features. After a short free call we send a clear, fixed quote, so you know the price before we start.</p></details>
+    <details><summary>How long does a project take?</summary><p>A typical business website takes 1–2 weeks. Online stores, SaaS and chatbots depend on scope; we agree the timeline up front.</p></details>
+    <details><summary>Will my site work on mobile and show on Google?</summary><p>Yes. Every site is mobile-first, fast and built with SEO basics, so customers can find you.</p></details>
+    <details><summary>Can you add a chatbot to my existing website or WhatsApp?</summary><p>Yes. We can connect an AI assistant to your current site or WhatsApp Business number to answer questions and capture leads.</p></details>
+    <details><summary>Do you help after launch?</summary><p>Yes: updates, hosting help, SEO and ads, with simple monthly reports.</p></details>
+  </div>
+</section>
+
+<section id="gleam" class="gleam" aria-label="Interactive showcase">
+  <div class="gleam-copy">
+    <p class="eyebrow reveal">Built to shine</p>
+    <h2 class="split">Every angle, considered.</h2>
+    <p class="lead reveal">Move your cursor over the ring, or tap and hold. Every detail reacts. We build products with the same care.</p>
+    <a class="btn magnetic reveal" href="#contact"><span>Start a project</span></a>
+  </div>
+  <div class="gleam-stage" id="gleamStage" aria-hidden="true"></div>
+</section>
+
+<section id="contact" class="section contact">
+  <p class="eyebrow reveal">07 — Contact</p>
+  <h2 class="split giant">Let's talk.</h2>
+  <p class="lead reveal">Placeholder details — to be updated.</p>
+  <div class="contact-grid reveal">
+    <a class="big ul magnetic" href="mailto:hello@example.com"><span>hello@example.com</span></a>
+    <a class="big ul magnetic" href="https://wa.me/917851993075?text=Hi%20DK%20Digital%20Agency%2C%20I%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener"><span>WhatsApp +91 78519 93075</span></a>
+  </div>
+  <form class="form reveal" onsubmit="event.preventDefault();this.querySelector('button span').textContent='Thanks! (demo form)'">
+    <input required placeholder="Your name" aria-label="Name"><input required type="email" placeholder="Email" aria-label="Email">
+    <textarea rows="3" placeholder="Tell us about your project" aria-label="Message"></textarea>
+    <button class="btn magnetic"><span>Send message</span></button>
+  </form>
+</section>
+</main>
+<footer>
+  <span>© 2026 DK Digital Agency · Concept portfolio</span>
+  <span class="soc"><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">GitHub</a></span>
+</footer>
+<a class="wa-fab" href="https://wa.me/917851993075?text=Hi%20DK%20Digital%20Agency%2C%20I%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
+<script src="chat-widget.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
