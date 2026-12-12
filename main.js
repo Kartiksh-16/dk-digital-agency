@@ -411,45 +411,42 @@ if (gleamEl) {
 }
 
 
-/* ---------- Clay robot: scroll section + mini robot in the chat button ---------- */
-const clayTheme = () => root.dataset.theme === 'light'
-  ? { top: '#B7AEEA', bottom: '#EEECF8', shadow: '#4B3FA0', shadowDepth: 32 }
-  : { top: '#151728', bottom: '#2C2F48', shadow: '#05060D', shadowDepth: 55 };
-const clayStage = document.getElementById('clayStage');
-if (clayStage) {
-  let bot = null;
-  const mount = () => {
-    if (bot) return;
-    bot = createClayRobot(clayStage, { background: clayTheme(), animate: true, delay: 0.15, walk: !isMobile() });
-    if (!bot.ok) clayStage.style.background = 'linear-gradient(180deg,#151728,#2C2F48)';
-    new MutationObserver(() => bot.set({ background: clayTheme() })).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  };
-  // Mount (and drop Clay in) the first time the section scrolls into view.
-  ScrollTrigger.create({ trigger: clayStage, start: 'top 85%', once: true, onEnter: mount });
-  clayStage.addEventListener('pointerdown', () => clayStage.classList.add('touched'), { once: true });
-  if (!reduced) {
-    gsap.fromTo(clayStage, { scale: 0.82, rotate: -4, clipPath: 'inset(10% 10% 10% 10% round 120px)' },
-      { scale: 1, rotate: 0, clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none',
-        scrollTrigger: { trigger: '#clay', start: 'top 90%', end: 'top 25%', scrub: 0.6 } });
-    gsap.to(clayStage, { yPercent: -6, ease: 'none',
-      scrollTrigger: { trigger: '#clay', start: 'top 25%', end: 'bottom top', scrub: 0.6 } });
-  }
-  const ask = document.getElementById('clayAsk');
-  if (ask) ask.addEventListener('click', () => { const f = document.querySelector('.cw-fab'); if (f) f.click(); if (bot) bot.hop(); });
-}
-const mountMiniClay = () => {
-  const fab = document.querySelector('.cw-fab');
-  if (!fab || fab.classList.contains('has-bot')) return;
-  fab.classList.add('has-bot');
-  fab.textContent = '';
-  const host = document.createElement('span'); host.className = 'cw-bot';
-  const badge = document.createElement('span'); badge.className = 'cw-badge'; badge.textContent = 'AI';
-  fab.append(host, badge);
-  const mini = createClayRobot(host, {
-    scale: 140, placement: { y: 20 }, walk: false, wave: false, glance: 6,
-    background: { top: '#3A2D92', bottom: '#1B1640', shadow: '#05060D', shadowDepth: 10 },
-    response: { track: 'page', headTurn: 8, eyeTravel: 8, followSpeed: 7, hop: 0 },
+/* ---------- Clay: small robot that follows the cursor around the page ---------- */
+(() => {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const pet = document.createElement('div');
+  pet.className = 'clay-pet'; pet.setAttribute('aria-hidden', 'true');
+  document.body.append(pet);
+  const bot = createClayRobot(pet, {
+    transparent: true, scale: 125, placement: { y: -4 }, walk: false, wave: true, glance: 5,
+    background: { shadow: '#05060D', shadowDepth: 35 },
+    response: { track: 'page', headTurn: 9, eyeTravel: 9, followSpeed: 8, hop: 7 },
+    advanced: { sunElevation: 55 },
   });
-  if (!mini.ok) { host.remove(); badge.remove(); fab.classList.remove('has-bot'); fab.textContent = 'AI'; return; }
-};
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMiniClay); else mountMiniClay();
+  if (!bot.ok) { pet.remove(); return; }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const OX = 26, OY = 18;                 // sits just below-right of the cursor
+  let tx = innerWidth - 150, ty = innerHeight - 120, x = tx, y = ty, vx = 0, seen = false, raf = 0, last = 0;
+  const tick = now => {
+    const dt = Math.min((now - (last || now)) / 1000, 0.05); last = now;
+    const k = reduced ? 1 : 1 - Math.exp(-dt * 7);
+    const nx = x + (tx - x) * k, ny = y + (ty - y) * k;
+    vx += ((nx - x) / Math.max(dt, 1e-3) - vx) * 0.2;
+    x = nx; y = ny;
+    const lean = Math.max(-14, Math.min(14, vx * 0.02));
+    pet.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${lean.toFixed(2)}deg)`;
+    raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.3 || Math.abs(lean) > 0.05) ? requestAnimationFrame(tick) : 0;
+    if (!raf) last = 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    tx = Math.min(e.clientX + OX, innerWidth - 124); ty = Math.min(e.clientY + OY, innerHeight - 94);
+    if (!seen) { seen = true; pet.classList.add('on'); }
+    kick();
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => pet.classList.remove('on'));
+  document.addEventListener('mouseenter', () => { if (seen) pet.classList.add('on'); });
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') bot.hop(); }, { passive: true });
+  kick();
+})();

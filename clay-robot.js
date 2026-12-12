@@ -137,6 +137,7 @@ uniform vec4 uArms;
 uniform vec2 uArmExt;
 uniform vec4 uBodyBox;
 uniform int uSamples;
+uniform int uClear;    // 1 = transparent background (premultiplied alpha)
 
 out vec4 fragColor;
 
@@ -357,10 +358,12 @@ void main() {
     float v = 1.0 - gl_FragCoord.y / uRes.y;
     vec3 bg = mix(uBgTop, uBgBot, 1.0 - pow(1.0 - v, uCurve));
 
-    vec3 acc = vec3(0.0);
+    bool clr = uClear == 1;
+    vec4 acc = vec4(0.0);
     float cnt = 0.0;
     bool edge = false;
-    vec3 colC = bg, colO = bg;
+    vec4 bg4 = clr ? vec4(0.0) : vec4(bg, 1.0);
+    vec4 colC = bg4, colO = bg4;
     bool hitC = false, haveO = false;
     float idC = 0.0, tWarm = 0.0;
     for (int s = 0; s < uSamples; s++) {
@@ -413,9 +416,10 @@ void main() {
         }
 
         bool same = s > 0 && hit == hitC && (!hit || abs(hitD.y - idC) < 0.5);
-        vec3 col = same ? colC : colO;
+        vec4 col4 = same ? colC : colO;
         if (s == 0 || (!same && !haveO)) {
-            col = bg;
+            vec3 col = bg;
+            float al = clr ? 0.0 : 1.0;
             vec3 n = vec3(0.0, 1.0, 0.0);
             vec3 p = ro + rd * t;
             vec3 pf = ro + rd * min(tf, 1e4);
@@ -438,6 +442,7 @@ void main() {
                 vec3 lit = (uSky + uSkyUp * n.y + uSkySide * max(side, 0.0) + uSkyAway * max(-side, 0.0)) * ao
                          + uSunCol * max(ndl, 0.0) * sh;
                 col = pow(max(alb * lit, 0.0), vec3(1.0 / 2.2));
+                al = 1.0;
                 if (id > 1.5 && id < 2.5) {
                     vec3 ph = toHead(toBody(uW2S * p));
                     float eD = eyeSD(ph.xy);
@@ -457,29 +462,30 @@ void main() {
                         float h = 0.3 * uScale;
                         sh *= mix(0.55, 1.0, clamp(mapD(pf + vec3(0.0, h, 0.0)) / h, 0.0, 1.0));
                     }
-                    col = mix(uShadowCol, bg, 1.0 - (1.0 - sh) * uShDepth);
+                    if (clr) { al = (1.0 - sh) * uShDepth; col = uShadowCol; }
+                    else col = mix(uShadowCol, bg, 1.0 - (1.0 - sh) * uShDepth);
                 }
                 if (s == 0) {
                     if (tf <= span.y) rmin = min(rmin, mapD(pf) / (pxk * tf));
                     edge = rmin < 1.5;
                 }
             }
+            col4 = vec4(col * al, al);
             if (s == 0) {
-                colC = col;
+                colC = col4;
                 hitC = hit;
                 idC = hitD.y;
             } else {
-                colO = col;
+                colO = col4;
                 haveO = true;
             }
         }
-        acc += col;
+        acc += col4;
         cnt += 1.0;
     }
-    vec3 col = acc / cnt;
-
-    col += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
-    fragColor = vec4(col, 1.0);
+    vec4 o = acc / cnt;
+    o.rgb += (hash(gl_FragCoord.xy) - 0.5) / 255.0 * o.a;
+    fragColor = vec4(max(o.rgb, 0.0), o.a);
 }
 `
 
@@ -607,7 +613,7 @@ export function createClayRobot(host, options = {}) {
         host.setAttribute("aria-label", "A clay robot that turns to look at your cursor")
     }
     const paintBg = () => {
-        host.style.background = cssGradient(P.current.bgc, P.current.adv.gradientCurve)
+        host.style.background = opts.transparent ? "transparent" : cssGradient(P.current.bgc, P.current.adv.gradientCurve)
         host.style.cursor = P.current.resp.hop > 0 ? "pointer" : "default"
     }
     paintBg()
@@ -652,7 +658,7 @@ export function createClayRobot(host, options = {}) {
 
     function init() {
         const ctx = canvas.getContext("webgl2", {
-            alpha: false, antialias: false, depth: false, stencil: false,
+            alpha: !!opts.transparent, premultipliedAlpha: true, antialias: false, depth: false, stencil: false,
             powerPreference: "low-power", preserveDrawingBuffer: false,
         })
         if (!ctx) return false
@@ -682,7 +688,7 @@ export function createClayRobot(host, options = {}) {
             "uRes", "uS", "uOff", "uRoll", "uD", "uW2S", "uScale", "uHop", "uSq",
             "uBody", "uHead", "uEye", "uBoxMin", "uBoxMax", "uSun", "uSunCol", "uSky",
             "uSkyUp", "uSkySide", "uSkyAway", "uSoft", "uAO", "uBgTop", "uBgBot", "uCurve", "uShadowCol", "uShDepth", "uClay",
-            "uVisor", "uEyeCol", "uGlow", "uSamples", "uWalkX", "uFeet", "uArms", "uArmExt", "uBodyBox",
+            "uVisor", "uEyeCol", "uGlow", "uSamples", "uClear", "uWalkX", "uFeet", "uArms", "uArmExt", "uBodyBox",
         ]
         for (const n of names) uni[n] = gl.getUniformLocation(prog, n)
         timerExt = gl.getExtension("EXT_disjoint_timer_query_webgl2")
@@ -932,6 +938,7 @@ export function createClayRobot(host, options = {}) {
         if (extL + extR > 0) g.uniform4f(uni.uBodyBox, 1.48, 3.0, 1.55, 0.9)
         else g.uniform4f(uni.uBodyBox, 1.05, 1.45, 1.12, 0.85)
         g.uniform1i(uni.uSamples, 5)
+        g.uniform1i(uni.uClear, opts.transparent ? 1 : 0)
 
         let query = null
         if (timerExt && queries.length < 4) {
