@@ -266,14 +266,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
   .gleam-stage{order:-1;max-width:520px;margin:0 auto}
 }
 
-/* ---------- Clay robot: section + mini chat button ---------- */
-.clay{max-width:var(--maxw);margin:auto;padding:var(--section-pad) var(--gutter);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-8);align-items:center}
-.clay h2{font-size:clamp(2.2rem,4.6vw,4.4rem);margin-bottom:var(--s-5)}
-.clay .lead{max-width:36ch;margin-bottom:var(--s-7)}
-.clay-stage{position:relative;width:100%;aspect-ratio:4/3;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 100px -40px rgba(0,0,0,.55);will-change:transform,clip-path}
-.clay-hint{position:absolute;left:18px;bottom:16px;z-index:2;font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(8,9,13,.35);backdrop-filter:blur(6px);padding:6px 12px;border-radius:var(--radius-pill);pointer-events:none;transition:opacity .5s}
-.clay-stage.touched .clay-hint{opacity:0}
-@media (max-width:899px){.clay{grid-template-columns:1fr;gap:var(--s-6)}.clay-stage{order:-1}}
-.cw-fab.has-bot{overflow:hidden;padding:0;background:#241d5c}
-.cw-fab .cw-bot{position:absolute;inset:0;border-radius:50%;pointer-events:none}
-.cw-fab .cw-badge{position:absolute;right:4px;top:4px;z-index:2;font:700 9px/1 var(--font-mono,monospace);background:var(--acc2);color:#08090D;padding:3px 5px;border-radius:99px;pointer-events:none}
+
+/* ---------- Clay: small robot that follows the cursor ---------- */
+.clay-pet{position:fixed;left:0;top:0;width:120px;height:90px;z-index:70;pointer-events:none;will-change:transform;opacity:0;transition:opacity .35s}
+.clay-pet.on{opacity:1}
+@media (hover:none),(pointer:coarse){.clay-pet{display:none}}
